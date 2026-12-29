@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { CacheLogo } from '../components/cache-logo'
 
 export const metadata: Metadata = {
-  title: 'Cache Simulator',
+  title: 'Cache Lab | Memory simulator',
   description: '',
   generator: '',
 }
@@ -14,7 +15,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <div className="splash" role="status" aria-label="Loading Cache Lab">
+          <CacheLogo />
+          <div className="wordmark">Cache <span>Lab</span></div>
+          <div className="loading-track" />
+        </div>
+        {children}
+      </body>
     </html>
   )
 }
