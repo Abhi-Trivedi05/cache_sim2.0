@@ -17,11 +17,11 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,
-  output: 'standalone',
+  output: process.env.CACHELAB_STATIC ? 'export' : 'standalone',
   experimental: {
     optimizePackageImports: ['@radix-ui/react-icons'],
   },
-  async headers() {
+  headers: process.env.CACHELAB_STATIC ? undefined : async function () {
     return [
       {
         source: '/:path*',
